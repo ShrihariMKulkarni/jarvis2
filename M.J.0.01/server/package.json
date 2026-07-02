@@ -1,0 +1,19 @@
+{
+  "name": "jarvis-execution-server",
+  "version": "0.3.0",
+  "description": "JARVIS AI OS — Local Execution Server (Phase 3)",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "node --watch index.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^5.1.0",
+    "open": "^10.1.2",
+    "systeminformation": "^5.25.11",
+    "ws": "^8.18.2"
+  }
+}

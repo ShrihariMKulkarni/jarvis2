@@ -1,0 +1,79 @@
+# Phase 3 Implementation Plan: Execution Layer
+
+This plan outlines the architecture and tasks required to build **Phase 3 (Execution Layer)** for JARVIS AI OS. According to the master specification, Layer 3 focuses on giving JARVIS the ability to interact with the outside world and the local machine (Desktop, Browser, Automation, Files, GitHub, Calendar, Plugins, System Control).
+
+> [!CAUTION]
+> **Architectural Shift Required**
+> The current JARVIS prototype is a purely static front-end web application running inside a browser sandbox. Browsers fundamentally prohibit direct access to the local file system, system processes, desktop automation, and terminal execution for security reasons. To achieve the goals of Phase 3, we must introduce a **Backend Execution Server** or migrate the app to a desktop framework (like Electron).
+
+## User Review Required
+
+Before proceeding with the implementation, I need your decision on the architecture for the Execution Layer.
+
+1. **Option A: Node.js Execution Server (Recommended for modularity)**
+   We keep the current frontend exactly as it is, but we build a local Node.js server (e.g., `jarvis-server/`) that runs in the background. The JARVIS frontend will communicate with this server via WebSockets or REST API to execute local commands, read files, and automate tasks.
+2. **Option B: Electron Migration**
+   We migrate the entire project into an Electron desktop application. This bundles the frontend and a Node.js backend into a single installable `.exe` or `.dmg`. 
+
+> [!IMPORTANT]
+> **Please reply with your preferred architecture (Option A or Option B).** 
+> *Option A is less disruptive to the current codebase and allows JARVIS to eventually be hosted on a separate machine (like a Raspberry Pi) while you access the HUD from a tablet/browser.*
+
+## Proposed Changes
+
+Assuming we proceed with **Option A (Node.js Execution Server)**, the implementation will be structured as follows:
+
+---
+
+### 1. Execution Server (Backend)
+Establish a local Node.js server to break out of the browser sandbox.
+
+#### [NEW] `server/index.js`
+- Express.js or WebSocket server to receive commands from the JARVIS frontend.
+- Endpoint routing for system commands, file operations, and third-party API proxies (to hide API keys).
+
+#### [NEW] `server/controllers/systemController.js`
+- Functions to execute shell commands (`child_process.exec`).
+- Implement volume control, brightness, opening/closing applications, and retrieving detailed system health metrics.
+
+#### [NEW] `server/controllers/fileController.js`
+- Safe wrappers around Node.js `fs` module to allow JARVIS to read, write, and search files in designated directories.
+
+#### [NEW] `package.json`
+- Define backend dependencies (`express`, `ws`, `dotenv`, system-specific automation packages like `robotjs` or `node-powershell`).
+
+---
+
+### 2. Third-Party Integrations
+Implement OAuth and REST integrations for services specified in the README.
+
+#### [NEW] `server/integrations/calendar.js`
+- Integrate Google Calendar API.
+- Tools for: Get today's schedule, create event, summarize upcoming week.
+
+#### [NEW] `server/integrations/github.js`
+- Integrate GitHub API.
+- Tools for: Read repository, get issues, summarize recent commits.
+
+---
+
+### 3. Frontend Tool Manager Integration
+Update the frontend to register these new execution tools with the Gemini AI model.
+
+#### [MODIFY] `modules/ai/tools.js`
+- Register new tools (`execute_terminal`, `control_volume`,`read_file`, `create_calendar_event`, etc.).
+- The handlers for these tools will execute `fetch()` requests or WebSocket messages to the local Node.js Execution Server rather than running logic entirely in the browser.
+
+#### [MODIFY] `modules/settings.js` & `index.html`
+- Add UI fields in Settings to input tokens for, Calendar, and GitHub.
+- Add a visual indicator in the HUD showing the connection status to the local Execution Server.
+
+## Verification Plan
+
+### Automated Tests
+- Test the Node.js server endpoints using Postman or cURL to ensure file writing and system commands work locally.
+- Test Gemini function calling locally to ensure it correctly forms the arguments for the new tools.
+
+### Manual Verification
+- **System Control**: Ask JARVIS via voice to "open Notepad" or "turn the volume up" and verify the action occurs on the desktop.
+- **Files**: Ask JARVIS to "read the contents of my notes file" and ensure the content is spoken back/displayed.

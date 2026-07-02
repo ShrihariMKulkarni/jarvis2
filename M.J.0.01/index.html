@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="JARVIS AI OS — A futuristic voice-first personal AI operating system interface powered by Gemini AI."
+    />
+    <title>JARVIS AI OS</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Exo+2:wght@300;400;500;600&family=Orbitron:wght@400;500;600;700;800&family=Space+Grotesk:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="jarvis-os" aria-label="JARVIS AI operating system interface">
+
+      <!-- ═══ Background Layers ═══ -->
+      <canvas id="starfield" class="layer layer-stars" aria-hidden="true"></canvas>
+      <canvas id="circuitry" class="layer layer-circuitry" aria-hidden="true"></canvas>
+      <canvas id="neural-core" class="layer layer-core" aria-hidden="true"></canvas>
+
+      <div class="cursor-aura" aria-hidden="true"></div>
+      <div class="noise" aria-hidden="true"></div>
+      <div class="scanlines" aria-hidden="true"></div>
+      <div class="vignette" aria-hidden="true"></div>
+
+      <!-- ═══ Status Bar (Top) ═══ -->
+      <header id="status-bar" class="status-bar" aria-label="System status bar">
+        <div class="status-left">
+          <div class="status-logo" aria-label="JARVIS logo">J.A.R.V.I.S</div>
+          <div class="status-divider"></div>
+          <div id="ai-status" class="ai-status">
+            <span id="ai-status-dot" class="status-dot"></span>
+            <span id="ai-status-text" class="status-text">IDLE</span>
+          </div>
+        </div>
+        <div class="status-center">
+          <div id="hud-time" class="hud-time">00:00</div>
+          <div id="hud-date" class="hud-date">LOADING...</div>
+        </div>
+        <div class="status-right">
+          <span id="stat-server" class="server-indicator offline" title="Execution Server">◆ SERVER</span>
+          <div class="status-divider"></div>
+          <span id="stat-online" class="online-indicator online">● ONLINE</span>
+          <div class="status-divider"></div>
+          <span class="status-version">v0.3.1</span>
+        </div>
+      </header>
+
+      <!-- ═══ AI Core (Center) ═══ -->
+      <section class="core-stage" aria-label="JARVIS core">
+        <div class="core-shell">
+          <svg
+            class="hud hud-back"
+            viewBox="0 0 1000 1000"
+            role="img"
+            aria-label="Animated quantum neural core"
+          >
+            <defs>
+              <filter id="soft-glow" x="-60%" y="-60%" width="220%" height="220%">
+                <feGaussianBlur stdDeviation="4" result="blur" />
+                <feMerge>
+                  <feMergeNode in="blur" />
+                  <feMergeNode in="SourceGraphic" />
+                </feMerge>
+              </filter>
+              <filter id="wide-glow" x="-80%" y="-80%" width="260%" height="260%">
+                <feGaussianBlur stdDeviation="16" result="blur" />
+                <feColorMatrix
+                  in="blur"
+                  type="matrix"
+                  values="0 0 0 0 0
+                          0 0 0 0 0.82
+                          0 0 0 0 1
+                          0 0 0 0.78 0"
+                  result="cyanBlur"
+                />
+                <feMerge>
+                  <feMergeNode in="cyanBlur" />
+                  <feMergeNode in="SourceGraphic" />
+                </feMerge>
+              </filter>
+            </defs>
+
+            <g class="ring-stack" filter="url(#soft-glow)">
+              <circle class="ring ring-a" cx="500" cy="500" r="440" />
+              <circle class="ring ring-b" cx="500" cy="500" r="385" />
+              <circle class="ring ring-c" cx="500" cy="500" r="320" />
+              <circle class="ring ring-d" cx="500" cy="500" r="250" />
+              <circle class="ring ring-e" cx="500" cy="500" r="172" />
+            </g>
+
+            <g class="ticks ticks-a">
+              <path d="M500 52 L500 92" />
+              <path d="M500 908 L500 948" />
+              <path d="M52 500 L92 500" />
+              <path d="M908 500 L948 500" />
+              <path d="M184 184 L213 213" />
+              <path d="M816 816 L787 787" />
+              <path d="M816 184 L787 213" />
+              <path d="M184 816 L213 787" />
+            </g>
+
+            <g class="circuit-arcs circuit-arcs-a">
+              <path d="M172 500a328 328 0 0 1 92-227" />
+              <path d="M828 500a328 328 0 0 1-92 227" />
+              <path d="M500 172a328 328 0 0 1 227 92" />
+              <path d="M500 828a328 328 0 0 1-227-92" />
+            </g>
+
+            <g class="circuit-arcs circuit-arcs-b">
+              <path d="M305 214a378 378 0 0 1 390 0" />
+              <path d="M305 786a378 378 0 0 0 390 0" />
+              <path d="M214 305a378 378 0 0 0 0 390" />
+              <path d="M786 305a378 378 0 0 1 0 390" />
+            </g>
+
+            <g class="radial-lines">
+              <path d="M500 115 L500 205" />
+              <path d="M500 795 L500 885" />
+              <path d="M115 500 L205 500" />
+              <path d="M795 500 L885 500" />
+              <path d="M228 228 L292 292" />
+              <path d="M772 772 L708 708" />
+              <path d="M772 228 L708 292" />
+              <path d="M228 772 L292 708" />
+            </g>
+          </svg>
+
+          <svg class="hud hud-front" viewBox="0 0 1000 1000" aria-hidden="true">
+            <g class="orbiters">
+              <circle class="orbiter orbiter-a" cx="500" cy="84" r="5" />
+              <circle class="orbiter orbiter-b" cx="500" cy="150" r="4" />
+              <circle class="orbiter orbiter-c" cx="500" cy="230" r="3.5" />
+            </g>
+            <g class="data-spokes">
+              <path d="M500 300 L500 235" />
+              <path d="M500 700 L500 765" />
+              <path d="M300 500 L235 500" />
+              <path d="M700 500 L765 500" />
+              <path d="M358 358 L312 312" />
+              <path d="M642 642 L688 688" />
+              <path d="M642 358 L688 312" />
+              <path d="M358 642 L312 688" />
+            </g>
+          </svg>
+
+          <div class="energy-disc" aria-hidden="true"></div>
+          <div class="core-title" aria-label="JARVIS">JARVIS</div>
+        </div>
+      </section>
+
+      <!-- ═══ Dashboard Panels ═══ -->
+
+      <!-- Weather Panel — Top Left -->
+      <div id="weather-panel" class="hud-panel panel-tl view-dashboard panel-hidden">
+        <div class="panel-header">
+          <span class="panel-icon">◈</span>
+          <span class="panel-title">WEATHER</span>
+        </div>
+        <div class="panel-body weather-body">
+          <div class="weather-main">
+            <span class="weather-icon">⛅</span>
+            <span class="weather-temp">28°C</span>
+          </div>
+          <div class="weather-condition">Partly Cloudy</div>
+          <div class="weather-details">
+            <span>💧 65%</span><span>💨 12 km/h</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Calendar Panel — Top Right -->
+      <div id="calendar-panel" class="hud-panel panel-tr view-dashboard panel-hidden">
+        <div class="panel-header">
+          <span class="panel-icon">◈</span>
+          <span class="panel-title">SCHEDULE</span>
+        </div>
+        <div class="panel-body">
+          <div id="calendar-list" class="calendar-list"></div>
+        </div>
+      </div>
+
+      <!-- Goals Panel — Bottom Left (was middle-left, now sole left panel) -->
+      <div id="goals-panel" class="hud-panel panel-bl view-dashboard panel-hidden">
+        <div class="panel-header">
+          <span class="panel-icon">◈</span>
+          <span class="panel-title">DAILY GOALS</span>
+        </div>
+        <div class="panel-body">
+          <div id="goals-list" class="goals-list"></div>
+        </div>
+      </div>
+
+      <!-- System Health Panel — Bottom Right -->
+      <div id="system-panel" class="hud-panel panel-br view-dashboard panel-hidden">
+        <div class="panel-header">
+          <span class="panel-icon">◈</span>
+          <span class="panel-title">SYSTEM</span>
+        </div>
+        <div class="panel-body system-body">
+          <div class="system-stats">
+            <div id="stat-cpu" class="stat-item"></div>
+            <div id="stat-ram" class="stat-item"></div>
+            <div id="stat-battery" class="stat-item"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══ Focus Mode Panels ═══ -->
+
+      <!-- Focus Timer — Center -->
+      <div id="focus-panel" class="hud-panel panel-center view-focus panel-hidden" style="display:none">
+        <div class="panel-header">
+          <span class="panel-icon">◈</span>
+          <span class="panel-title">FOCUS ENGINE</span>
+        </div>
+        <div class="panel-body focus-body">
+          <div class="focus-timer">
+            <svg class="focus-ring" viewBox="0 0 200 200">
+              <circle cx="100" cy="100" r="90" class="focus-ring-bg" />
+              <circle id="focus-timer-ring-fill" cx="100" cy="100" r="90" class="focus-ring-fill" 
+                transform="rotate(-90 100 100)" />
+            </svg>
+            <div class="focus-timer-inner">
+              <div id="focus-timer-label" class="focus-label">FOCUS</div>
+              <div id="focus-timer-display" class="focus-time">25:00</div>
+              <div id="focus-session-count" class="focus-session">Session 1</div>
+            </div>
+          </div>
+          <div class="focus-controls">
+            <button id="focus-start" class="focus-btn focus-btn-primary" aria-label="Start focus session">▶ START</button>
+            <button id="focus-pause" class="focus-btn focus-btn-primary" style="display:none" aria-label="Pause focus session">⏸ PAUSE</button>
+            <button id="focus-reset" class="focus-btn" aria-label="Reset timer">↺ RESET</button>
+            <button id="focus-skip" class="focus-btn" aria-label="Skip session">⏭ SKIP</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ambient Sounds — Focus View -->
+      <div id="ambient-panel" class="hud-panel panel-ambient view-focus panel-hidden" style="display:none">
+        <div class="panel-header">
+          <span class="panel-icon">◈</span>
+          <span class="panel-title">AMBIENT</span>
+        </div>
+        <div class="panel-body">
+          <div id="ambient-sounds" class="ambient-grid"></div>
+        </div>
+      </div>
+
+      <!-- ═══ Research Panels ═══ -->
+      <div id="research-panel" class="hud-panel panel-center-wide view-research panel-hidden" style="display:none">
+        <div class="panel-header">
+          <span class="panel-icon">◈</span>
+          <span class="panel-title">DEEP STUDY MODE</span>
+        </div>
+        <div class="panel-body research-body">
+          <div class="research-placeholder">
+            <div class="research-icon">🔬</div>
+            <h3>Research Engine</h3>
+            <p>Ask JARVIS to research any topic. Activate via voice command:</p>
+            <p class="research-command">"JARVIS, research [topic]"</p>
+            <div class="research-sources">
+              <span class="source-tag">arXiv</span>
+              <span class="source-tag">PubMed</span>
+              <span class="source-tag">Semantic Scholar</span>
+              <span class="source-tag">OpenAlex</span>
+              <span class="source-tag">Google Scholar</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══ Tools Panels ═══ -->
+      <div id="tools-panel" class="hud-panel panel-center-wide view-tools panel-hidden" style="display:none">
+        <div class="panel-header">
+          <span class="panel-icon">◈</span>
+          <span class="panel-title">TOOL MANAGER</span>
+        </div>
+        <div class="panel-body tools-body">
+          <div class="tools-grid">
+            <button class="tool-card" id="tool-browser"><span class="tool-icon">🌐</span><span class="tool-name">Browser</span></button>
+            <button class="tool-card" id="tool-search"><span class="tool-icon">🔍</span><span class="tool-name">Search</span></button>
+            <button class="tool-card" id="tool-files"><span class="tool-icon">📁</span><span class="tool-name">Files</span></button>
+            <button class="tool-card" id="tool-terminal"><span class="tool-icon">⌨️</span><span class="tool-name">Terminal</span></button>
+            <button class="tool-card" id="tool-github"><span class="tool-icon">🐙</span><span class="tool-name">GitHub</span></button>
+            <button class="tool-card" id="tool-calendar"><span class="tool-icon">📅</span><span class="tool-name">Calendar</span></button>
+            <button class="tool-card" id="tool-email"><span class="tool-icon">📧</span><span class="tool-name">Email</span></button>
+            <button class="tool-card" id="tool-spotify"><span class="tool-icon">🎵</span><span class="tool-name">Spotify</span></button>
+            <button class="tool-card" id="tool-notes"><span class="tool-icon">📝</span><span class="tool-name">Notes</span></button>
+            <button class="tool-card" id="tool-weather"><span class="tool-icon">🌤️</span><span class="tool-name">Weather</span></button>
+            <button class="tool-card" id="tool-calculator"><span class="tool-icon">🧮</span><span class="tool-name">Calculator</span></button>
+            <button class="tool-card" id="tool-clipboard"><span class="tool-icon">📋</span><span class="tool-name">Clipboard</span></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══ Settings Panels ═══ -->
+      <div id="settings-panel" class="hud-panel panel-center-wide view-settings panel-hidden" style="display:none">
+        <div class="panel-header">
+          <span class="panel-icon">◈</span>
+          <span class="panel-title">CONFIGURATION</span>
+        </div>
+        <div class="panel-body settings-body">
+          <!-- Voice Engine Settings -->
+          <div class="settings-group">
+            <h3 class="settings-group-title">Voice Engine</h3>
+            <div class="setting-row">
+              <label for="setting-voice-name">Voice</label>
+              <select id="setting-voice-name" class="setting-select"><option value="">Default</option></select>
+            </div>
+            <div class="setting-row">
+              <label for="setting-voice-speed">Speed</label>
+              <input id="setting-voice-speed" type="range" min="0.5" max="2" step="0.1" value="1" class="setting-slider" />
+              <span id="voice-speed-value" class="setting-value">1.0</span>
+            </div>
+            <div class="setting-row">
+              <label for="setting-voice-pitch">Pitch</label>
+              <input id="setting-voice-pitch" type="range" min="0.5" max="2" step="0.1" value="1" class="setting-slider" />
+              <span id="voice-pitch-value" class="setting-value">1.0</span>
+            </div>
+            <div class="setting-row">
+              <label>&nbsp;</label>
+              <button id="setting-test-voice" class="setting-btn">▶ Test Voice</button>
+            </div>
+          </div>
+
+          <!-- Focus Engine Settings -->
+          <div class="settings-group">
+            <h3 class="settings-group-title">Focus Engine</h3>
+            <div class="setting-row">
+              <label for="setting-work-duration">Work (min)</label>
+              <input id="setting-work-duration" type="number" min="1" max="120" value="25" class="setting-input" />
+            </div>
+            <div class="setting-row">
+              <label for="setting-break-duration">Break (min)</label>
+              <input id="setting-break-duration" type="number" min="1" max="30" value="5" class="setting-input" />
+            </div>
+            <div class="setting-row">
+              <label for="setting-long-break-duration">Long Break (min)</label>
+              <input id="setting-long-break-duration" type="number" min="1" max="60" value="15" class="setting-input" />
+            </div>
+            <div class="setting-row">
+              <label for="setting-ambient-volume">Ambient Vol</label>
+              <input id="setting-ambient-volume" type="range" min="0" max="1" step="0.05" value="0.5" class="setting-slider" />
+            </div>
+          </div>
+
+          <!-- AI Provider & API Keys -->
+          <div class="settings-group">
+            <h3 class="settings-group-title">AI Provider</h3>
+            <div class="setting-row">
+              <label for="setting-ai-provider">Model</label>
+              <select id="setting-ai-provider" class="setting-select">
+                <option value="gemini">Gemini 2.5 Flash</option>
+                <option value="groq">Groq (Coming Soon)</option>
+                <option value="openrouter">OpenRouter (Coming Soon)</option>
+                <option value="ollama">Ollama Local (Coming Soon)</option>
+              </select>
+            </div>
+            <div class="setting-row">
+              <label for="setting-gemini-key">Gemini Key</label>
+              <div class="key-input-group">
+                <input id="setting-gemini-key" type="password" class="setting-input setting-key-input" placeholder="Enter API key..." autocomplete="off" />
+                <button id="setting-gemini-key-toggle" class="key-toggle-btn" aria-label="Toggle key visibility">👁</button>
+              </div>
+            </div>
+            <div class="setting-row">
+              <label>&nbsp;</label>
+              <span id="setting-gemini-status" class="key-status key-missing">✕ Not set</span>
+              <button id="setting-gemini-test" class="setting-btn">🔌 Test Connection</button>
+            </div>
+          </div>
+
+          <!-- Weather API Key -->
+          <div class="settings-group">
+            <h3 class="settings-group-title">Weather API</h3>
+            <div class="setting-row">
+              <label for="setting-weather-key">OWM Key</label>
+              <input id="setting-weather-key" type="password" class="setting-input setting-key-input" placeholder="OpenWeather API key..." autocomplete="off" />
+            </div>
+            <div class="setting-info">Optional: Get a free key at openweathermap.org</div>
+          </div>
+
+          <!-- Execution Server -->
+          <div class="settings-group">
+            <h3 class="settings-group-title">Execution Server</h3>
+            <div class="setting-row">
+              <label>Status</label>
+              <span id="setting-server-status" class="key-status key-missing">◆ Offline</span>
+            </div>
+            <div class="setting-row">
+              <label for="setting-server-url">Server URL</label>
+              <input id="setting-server-url" type="text" class="setting-input" value="http://localhost:3001" placeholder="http://localhost:3001" />
+            </div>
+            <div class="setting-row">
+              <label>&nbsp;</label>
+              <button id="setting-server-test" class="setting-btn">🔌 Test Server</button>
+            </div>
+            <div class="setting-info">Start the server: <code>cd server && npm install && npm start</code></div>
+          </div>
+
+          <!-- GitHub Token -->
+          <div class="settings-group">
+            <h3 class="settings-group-title">GitHub Integration</h3>
+            <div class="setting-row">
+              <label for="setting-github-token">Token</label>
+              <div class="key-input-group">
+                <input id="setting-github-token" type="password" class="setting-input setting-key-input" placeholder="GitHub personal access token..." autocomplete="off" />
+                <button id="setting-github-token-toggle" class="key-toggle-btn" aria-label="Toggle token visibility">👁</button>
+              </div>
+            </div>
+            <div class="setting-info">Optional: enables repo, issues, and commit access</div>
+          </div>
+
+          <!-- Knowledge Base (RAG) -->
+          <div class="settings-group">
+            <h3 class="settings-group-title">Knowledge Base (RAG)</h3>
+            <div class="setting-row">
+              <label>Documents</label>
+              <span class="setting-value" id="setting-rag-doc-count">0</span>
+            </div>
+            <div class="setting-row">
+              <label>Chunks</label>
+              <span class="setting-value" id="setting-rag-chunk-count">0</span>
+            </div>
+            <div class="setting-row setting-row-btns">
+              <button id="setting-rag-clear" class="setting-btn setting-btn-danger">🗑 Clear Knowledge Base</button>
+            </div>
+            <div class="setting-info">Feed JARVIS data during conversation — ask it to "learn this" or "remember this document"</div>
+          </div>
+
+          <!-- Memory & Data -->
+          <div class="settings-group">
+            <h3 class="settings-group-title">Memory & Data</h3>
+            <div class="setting-row">
+              <label>Memories</label>
+              <span class="setting-value" id="setting-memory-count">0</span>
+            </div>
+            <div class="setting-row">
+              <label>Conversations</label>
+              <span class="setting-value" id="setting-conv-count">0</span>
+            </div>
+            <div class="setting-row setting-row-btns">
+              <button id="setting-export-data" class="setting-btn">📥 Export Data</button>
+              <button id="setting-clear-data" class="setting-btn setting-btn-danger">🗑 Clear All Data</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══ Voice Interaction Area ═══ -->
+      <div id="voice-area" class="voice-area" aria-label="Voice interaction">
+        <!-- Transcript Display -->
+        <div id="ai-transcript" class="ai-transcript">
+          <span class="transcript-label">YOU</span>
+          <span class="transcript-text">Listening...</span>
+        </div>
+
+        <!-- AI Response Display -->
+        <div id="ai-response-text" class="ai-response"></div>
+
+        <!-- Voice Waveform -->
+        <canvas id="voice-waveform" class="voice-waveform" width="300" height="40" aria-hidden="true"></canvas>
+
+        <!-- Mic Button — SVG microphone icon -->
+        <button id="mic-button" class="mic-button" aria-label="Toggle voice input">
+          <svg class="mic-ring" viewBox="0 0 100 100">
+            <circle cx="50" cy="50" r="46" class="mic-ring-bg" />
+            <circle cx="50" cy="50" r="46" class="mic-ring-pulse" />
+          </svg>
+          <svg class="mic-icon-svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="9" y="1" width="6" height="12" rx="3" />
+            <path d="M19 10v1a7 7 0 0 1-14 0v-1" />
+            <line x1="12" y1="18" x2="12" y2="23" />
+            <line x1="8" y1="23" x2="16" y2="23" />
+          </svg>
+        </button>
+        <div class="mic-hint">Press <kbd>SPACE</kbd> or click to speak</div>
+      </div>
+
+      <!-- ═══ Navigation Ring ═══ -->
+      <nav id="nav-ring" class="nav-ring" aria-label="Main navigation">
+        <button class="nav-btn nav-active" data-view="dashboard" id="nav-dashboard" aria-label="Dashboard">
+          <span class="nav-icon">◎</span>
+          <span class="nav-label">Dashboard</span>
+        </button>
+        <button class="nav-btn" data-view="focus" id="nav-focus" aria-label="Focus Mode">
+          <span class="nav-icon">⏱</span>
+          <span class="nav-label">Focus</span>
+        </button>
+        <button class="nav-btn" data-view="research" id="nav-research" aria-label="Research">
+          <span class="nav-icon">🔬</span>
+          <span class="nav-label">Research</span>
+        </button>
+        <button class="nav-btn" data-view="tools" id="nav-tools" aria-label="Tools">
+          <span class="nav-icon">⚡</span>
+          <span class="nav-label">Tools</span>
+        </button>
+        <button class="nav-btn" data-view="settings" id="nav-settings" aria-label="Settings">
+          <span class="nav-icon">⚙</span>
+          <span class="nav-label">Settings</span>
+        </button>
+      </nav>
+
+      <!-- ═══ Notification Container ═══ -->
+      <div id="notification-container" class="notification-container" aria-live="polite"></div>
+
+      <!-- ═══ Onboarding Modal ═══ -->
+      <div id="onboarding-modal" class="onboarding-modal" style="display:none">
+        <div class="onboarding-content">
+          <div class="onboarding-logo">J.A.R.V.I.S</div>
+
+          <!-- Boot animation text -->
+          <div class="onboarding-boot-text"></div>
+
+          <!-- Step 1: Name -->
+          <div class="onboarding-name-step onboarding-step" style="display:none">
+            <h2>What should I call you?</h2>
+            <div class="onboarding-input-group">
+              <input id="onboarding-name-input" type="text" class="onboarding-input" placeholder="Enter your name..." autocomplete="off" />
+              <button id="onboarding-name-btn" class="onboarding-btn">Continue</button>
+            </div>
+          </div>
+
+          <!-- Step 2: API Key -->
+          <div class="onboarding-key-step onboarding-step" style="display:none">
+            <h2>Enable AI Brain</h2>
+            <p>Enter your Gemini API key to unlock intelligent responses.</p>
+            <p class="onboarding-hint">Get a free key at <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Google AI Studio</a></p>
+            <div class="onboarding-input-group">
+              <input id="onboarding-key-input" type="password" class="onboarding-input" placeholder="Paste your Gemini API key..." autocomplete="off" />
+              <button id="onboarding-key-btn" class="onboarding-btn">Activate</button>
+            </div>
+            <button id="onboarding-key-skip" class="onboarding-skip">Skip for now</button>
+          </div>
+
+          <!-- Step 3: Complete -->
+          <div class="onboarding-complete-step onboarding-step" style="display:none">
+            <div class="onboarding-checkmark">✓</div>
+            <h2>All Systems Operational</h2>
+          </div>
+        </div>
+      </div>
+
+    </main>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="script.js" type="module"></script>
+  </body>
+</html>
